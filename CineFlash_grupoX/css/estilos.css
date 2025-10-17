@@ -1,0 +1,22 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+h2 {
+  font-weight: 700;
+}
+
+
+/* .card-img-top {
+  height: 350px;
+  object-fit: cover;
+}
+ */

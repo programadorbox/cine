@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineFlash</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-light">
+
+  <div class="container mt-4">
+    <h2 class="text-center mb-4">🍿 Bienvenidos a CineFlash</h2>
+
+    <div class="row justify-content-center" id="galeria">
+      <!-- Tarjetas de películas -->
+      <div class="col-md-3">
+        <div class="card shadow-sm">
+          <img src="img/dune.jpg" class="card-img-top" alt="Duna Parte 2">
+          <div class="card-body text-center">
+            <h5 class="card-title">Duna Parte 2</h5>
+            <button class="btn btn-primary btn-reservar" data-pelicula="Duna Parte 2">Reservar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm">
+          <img src="img/oppenheimer.jpg" class="card-img-top" alt="Oppenheimer">
+          <div class="card-body text-center">
+            <h5 class="card-title">Oppenheimer</h5>
+            <button class="btn btn-primary btn-reservar" data-pelicula="Oppenheimer">Reservar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm">
+          <img src="img/barbie.jpg" class="card-img-top" alt="Barbie">
+          <div class="card-body text-center">
+            <h5 class="card-title">Barbie</h5>
+            <button class="btn btn-primary btn-reservar" data-pelicula="Barbie">Reservar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Reserva -->
+  <div class="modal fade" id="modalReserva" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalLabel">Reserva de Entradas</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formReserva">
+            <div class="mb-3">
+              <label class="form-label">Película</label>
+              <input type="text" id="pelicula" class="form-control" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Horario</label>
+              <select id="horario" class="form-select" required>
+                <option value="">Selecciona una hora</option>
+                <option>15:00</option>
+                <option>18:00</option>
+                <option>21:00</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Cantidad de Asientos</label>
+              <input type="number" id="asientos" class="form-control" min="1" max="10" required>
+            </div>
+
+            <hr>
+            <p><strong>Pago (simulado)</strong></p>
+
+            <div class="mb-3">
+              <input type="text" id="tarjeta" class="form-control" placeholder="Número de tarjeta" required>
+            </div>
+            <div class="mb-3">
+              <input type="text" id="titular" class="form-control" placeholder="Nombre del titular" required>
+            </div>
+            <div class="mb-3">
+              <input type="text" id="cvv" class="form-control" placeholder="CVV" required>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button id="btnConfirmar" class="btn btn-success">Confirmar Reserva</button>
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script propio -->
+  <script src="js/script.js"></script>
+</body>
+</html>
